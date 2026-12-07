@@ -3,18 +3,22 @@ import type { Skill } from "@/types";
 import { motion } from "motion/react";
 
 const SKILLS: Skill[] = [
-  { name: "HTML & CSS", icon: "🌐", category: "frontend", level: 5 },
+  { name: "HTML5 & CSS3", icon: "🌐", category: "frontend", level: 5 },
   { name: "JavaScript", icon: "⚡", category: "frontend", level: 5 },
   { name: "TypeScript", icon: "🔷", category: "frontend", level: 4 },
-  { name: "React", icon: "⚛️", category: "frontend", level: 5 },
-  { name: "Next.js", icon: "▲", category: "frontend", level: 5 },
+  { name: "React.js", icon: "⚛️", category: "frontend", level: 5 },
+  { name: "Next.js", icon: "▲", category: "frontend", level: 4 },
+  { name: "Redux Toolkit", icon: "🔄", category: "frontend", level: 4 },
   { name: "Tailwind CSS", icon: "🎨", category: "frontend", level: 5 },
-  { name: "Bootstrap", icon: "🅱", category: "frontend", level: 4 },
-  { name: "React Native", icon: "📱", category: "mobile", level: 5 },
-  { name: "Expo", icon: "🚀", category: "mobile", level: 5 },
-  { name: "Firebase", icon: "🔥", category: "backend", level: 4 },
-  { name: "Supabase", icon: "🟢", category: "backend", level: 4 },
-  { name: "Total.js", icon: "🔧", category: "backend", level: 2 },
+  { name: "Responsive UI", icon: "📐", category: "frontend", level: 5 },
+  { name: "React Native", icon: "📱", category: "mobile", level: 4 },
+  { name: "Expo", icon: "🚀", category: "mobile", level: 4 },
+  { name: "REST API Integration", icon: "🔌", category: "backend", level: 4 },
+  { name: "Firebase", icon: "🔥", category: "backend", level: 3 },
+  { name: "Supabase", icon: "🟢", category: "backend", level: 3 },
+  { name: "Git & GitHub", icon: "🐙", category: "tools", level: 4 },
+  { name: "Playwright", icon: "🎭", category: "tools", level: 3 },
+  { name: "Postman", icon: "📮", category: "tools", level: 4 },
 ];
 
 const CATEGORY_LABELS: Record<Skill["category"], string> = {
@@ -52,10 +56,10 @@ const CATEGORY_COLORS: Record<
 
 const LEVEL_LABEL: Record<number, string> = {
   1: "Learning",
-  2: "Beginner",
-  3: "Intermediate",
-  4: "Proficient",
-  5: "Expert",
+  2: "Familiar",
+  3: "Working knowledge",
+  4: "Experienced",
+  5: "Strong experience",
 };
 
 function SkillCard({ skill, index }: { skill: Skill; index: number }) {
@@ -64,14 +68,14 @@ function SkillCard({ skill, index }: { skill: Skill; index: number }) {
     <motion.div
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
         type: "spring",
         stiffness: 100,
         damping: 18,
-        delay: index * 0.06,
+        delay: Math.min(index * 0.025, 0.2),
       }}
-      whileHover={{ y: -8, scale: 1.03 }}
+      whileHover={{ y: -4 }}
       className="glass-card rounded-2xl p-6 shadow-glass hover:shadow-elevated hover:border-primary/30 transition-spring group relative overflow-hidden"
       data-ocid={`skills.card.item.${index + 1}`}
     >
@@ -107,12 +111,12 @@ function SkillCard({ skill, index }: { skill: Skill; index: number }) {
             <motion.div
               initial={{ width: 0 }}
               whileInView={{ width: `${skill.level * 20}%` }}
-              viewport={{ once: true, amount: 0.1 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{
                 type: "spring",
                 stiffness: 200,
                 damping: 25,
-                delay: index * 0.06 + 0.35,
+                delay: Math.min(index * 0.025, 0.2) + 0.15,
               }}
               className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
             />

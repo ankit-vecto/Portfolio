@@ -25,10 +25,6 @@ const SOCIAL_LINKS = [
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const hostname =
-    typeof window !== "undefined"
-      ? encodeURIComponent(window.location.hostname)
-      : "";
 
   return (
     <footer className="relative bg-card/70 backdrop-blur-xl border-t border-white/5 overflow-hidden">
@@ -105,17 +101,7 @@ export function Footer() {
           <span className="font-mono">
             © {year} Ankit Kushwaha. All rights reserved.
           </span>
-          <span>
-            Built with love using{" "}
-            <a
-              href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${hostname}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline font-medium"
-            >
-              caffeine.ai
-            </a>
-          </span>
+          <span>Designed & developed by Ankit Kushwaha</span>
         </motion.div>
       </div>
     </footer>

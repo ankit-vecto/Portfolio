@@ -8,73 +8,115 @@ import { useState } from "react";
 
 const PROJECTS: Project[] = [
   {
-    id: "adjuster-copilot",
-    title: "Adjuster Copilot App",
-    subtitle: "Property Inspection",
+    id: "prudence",
+    title: "Prudence — Renewal Copilot",
+    subtitle: "InsurTech · Professional Project",
     description:
-      "A mobile application built using React Native and Expo designed for property inspection workflows. It helps adjusters capture property data, manage inspection details, and streamline reporting processes efficiently in real-time.",
+      "An insurance renewal platform focused on helping teams review policy information, understand coverage gaps and manage renewal workflows. My frontend work includes product dimensions, AI-assisted document import, coverage review and renewal triage experiences.",
     features: [
-      "Image capture and inspection workflow",
-      "Data management and reporting",
-      "Mobile-first optimized UI",
-      "Real-time data synchronization",
+      "AI-assisted insurance document extraction and import flows",
+      "Product dimensions and policy data review",
+      "Coverage review and renewal triage interfaces",
+      "Reusable React components and API integration",
     ],
-    tech: ["React Native", "Expo"],
+    tech: ["React", "Next.js", "TypeScript", "REST APIs", "Playwright"],
     gradient: "from-primary/20 to-primary/5",
-    icon: "🏠",
-    liveUrl: "https://your-adjuster-app-link.com", // Add your live URL
-    // Remove githubUrl if not applicable
+    icon: "🛡️",
+    liveUrl: "https://prudence-renew.vectonium.net/",
   },
   {
-    id: "dentalog-portal",
-    title: "Dentalog Portal",
-    subtitle: "Clinic Management SaaS",
+    id: "smile-link",
+    title: "Smile Link Portal",
+    subtitle: "Dental · Professional Project",
     description:
-      "A complete clinic management platform that helps dental clinics manage patients, appointments, payments, and visits in one place. Includes automated WhatsApp reminders to reduce missed appointments and improve clinic revenue.",
+      "A dental-focused web portal designed to make dental services and patient-facing workflows easier to access. The public project website is available to explore.",
     features: [
-      "Patient management system",
-      "Appointment scheduling",
-      "Payment tracking",
-      "Automated WhatsApp reminders",
+      "Dental service portal experience",
+      "Responsive web interface",
+      "User-focused navigation and content flows",
     ],
-    tech: ["Next.js", "Firebase", "Supabase"],
+    tech: ["React", "Next.js", "JavaScript", "CSS"],
     gradient: "from-accent/20 to-accent/5",
     icon: "🦷",
     liveUrl: "https://www.getsmilelink.com/",
-    // Add githubUrl if you want to show GitHub link
   },
   {
-    id: "elog-book",
-    title: "Elog Book",
-    subtitle: "Web Platform",
+    id: "foodhealers",
+    title: "Foodhealers APK",
+    subtitle: "Mobile App · Professional Project",
     description:
-      "A scalable web application built using Next.js focused on performance and structured architecture. Designed for Tracking vehicle & Driver activities and inspections.",
+      "A mobile application project in the food and wellness space. This portfolio entry highlights cross-platform app development; detailed feature claims can be added once the public app link and exact responsibilities are confirmed.",
     features: [
-      "Real-time vehicle tracking",
-      "Driver activity monitoring",
-      "Inspection management",
-      "Structured architecture for scalability",
+      "Mobile application interface development",
+      "App-focused user experience",
+      "Cross-platform development experience",
     ],
-    tech: ["Next.js", "Tailwind CSS"],
+    tech: ["React Native", "JavaScript", "Mobile UI"],
     gradient: "from-primary/15 to-accent/10",
-    icon: "🔗",
+    icon: "🥗",
+  },
+  {
+    id: "elogbook",
+    title: "eLogbook",
+    subtitle: "Operations · Professional Project",
+    description:
+      "A web platform for recording and managing vehicle, driver and inspection activities, with structured workflows for operational teams.",
+    features: [
+      "Vehicle and driver activity workflows",
+      "Inspection management interfaces",
+      "Structured data views and responsive layouts",
+    ],
+    tech: ["Next.js", "React", "Tailwind CSS"],
+    gradient: "from-primary/15 to-accent/10",
+    icon: "📘",
     liveUrl: "https://portal-elogbook.up.railway.app/",
   },
   {
-    id: "renew-app",
-    title: "Renew App",
-    subtitle: "AI-Powered Renewal Platform",
+    id: "clasp-portal",
+    title: "Clasp Portal",
+    subtitle: "Web Portal · Professional Project",
     description:
-      "A cutting-edge renewal platform that leverages AI to streamline the renewal process for businesses. It provides intelligent insights and automated workflows to enhance efficiency and reduce manual effort.",
+      "A business web portal included in my professional frontend portfolio, demonstrating dashboard and application interface development.",
     features: [
-      "AI-driven renewal insights",
-      "AI-based renewal analysis",
-      "Automation workflows",
+      "Portal and dashboard interface development",
+      "Reusable frontend components",
+      "Responsive application layouts",
     ],
-    tech: ["React (Vite)", "Node.js"],
+    tech: ["React", "Next.js", "TypeScript", "CSS"],
     gradient: "from-accent/20 to-primary/10",
-    icon: "🔄️",
-    liveUrl: "https://prudence-renew.vectonium.net/",
+    icon: "🧩",
+  },
+  {
+    id: "fee-management",
+    title: "Fee Management Portal",
+    subtitle: "Education · Professional Project",
+    description:
+      "A portal for educational fee administration, with separate workflows for students and administrators to support fee-related tasks and management.",
+    features: [
+      "Student-facing fee information and workflows",
+      "Administrator dashboard experience",
+      "Fee management interfaces",
+      "Role-oriented application screens",
+    ],
+    tech: ["React", "JavaScript", "REST APIs", "CSS"],
+    gradient: "from-primary/20 to-accent/10",
+    icon: "🎓",
+  },
+  {
+    id: "aura-player",
+    title: "Aura Video Player",
+    subtitle: "Personal Project · Mobile App",
+    description:
+      "A personal video-player application concept built with Expo and React Native, focused on fluid playback interactions and a polished Liquid Glass-inspired interface.",
+    features: [
+      "Custom playback controls and gesture-based seeking",
+      "Brightness and volume gestures",
+      "Audio, subtitle and playback-speed controls",
+      "Dark and light themes with responsive layouts",
+    ],
+    tech: ["React Native", "Expo", "TypeScript", "Expo Video"],
+    gradient: "from-accent/20 to-primary/10",
+    icon: "▶️",
   },
 ];
 
@@ -256,15 +298,15 @@ function ProjectCard({
         type: "spring",
         stiffness: 90,
         damping: 18,
-        delay: index * 0.1,
+        delay: Math.min(index * 0.035, 0.18),
       }}
       data-ocid={`projects.card.item.${index + 1}`}
     >
       <motion.button
         type="button"
         onClick={onOpen}
-        whileHover={{ y: -10 }}
-        transition={{ type: "spring", stiffness: 280, damping: 20 }}
+        whileHover={{ y: -5 }}
+        transition={{ type: "spring", stiffness: 240, damping: 24 }}
         className="w-full text-left glass-card rounded-3xl overflow-hidden shadow-glass hover:shadow-elevated hover:border-primary/30 transition-spring group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={`View ${project.title} details`}
         data-ocid={`projects.${project.id}.open_modal_button`}

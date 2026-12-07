@@ -184,16 +184,16 @@
 
   .glass-card {
     background-color: oklch(var(--card) / 0.65);
-    backdrop-filter: blur(20px) saturate(1.4);
-    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.15);
+    -webkit-backdrop-filter: blur(12px) saturate(1.15);
     border: 1px solid oklch(var(--border) / 0.5);
     border-radius: var(--radius);
   }
 
   .glass-card-dark {
     background-color: oklch(var(--card) / 0.5);
-    backdrop-filter: blur(24px) saturate(1.6);
-    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
     border: 1px solid oklch(1 0 0 / 0.06);
     border-radius: var(--radius);
   }
@@ -473,6 +473,40 @@
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Performance and accessibility refinements */
+html {
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+img, video, canvas, svg {
+  max-width: 100%;
+}
+.glass-card, .glass-card-dark {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.hero-orb-drift {
+  animation: hero-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -16px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

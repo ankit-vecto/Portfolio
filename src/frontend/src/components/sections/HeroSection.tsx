@@ -36,15 +36,15 @@ export function HeroSection() {
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <motion.div
           style={{ y: orbY1 }}
-          className="absolute top-1/4 left-1/6 w-[480px] h-[480px] rounded-full bg-primary/12 blur-[80px] animate-orb-drift"
+          className="absolute top-1/4 left-1/6 w-[480px] h-[480px] rounded-full bg-primary/12 blur-[56px] hero-orb-drift"
         />
         <motion.div
           style={{ y: orbY2 }}
-          className="absolute bottom-1/4 right-1/8 w-[360px] h-[360px] rounded-full bg-accent/10 blur-[80px] animate-orb-drift [animation-delay:4s]"
+          className="absolute bottom-1/4 right-1/8 w-[360px] h-[360px] rounded-full bg-accent/10 blur-[56px] hero-orb-drift [animation-delay:4s]"
         />
         <motion.div
           style={{ y: orbY3 }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-primary/5 blur-[100px]"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-primary/5 blur-[64px]"
         />
         {/* Extra subtle orb top-right */}
         <div className="absolute top-20 right-1/4 w-48 h-48 rounded-full bg-accent/8 blur-3xl animate-pulse-glow [animation-delay:2s]" />
@@ -113,8 +113,8 @@ export function HeroSection() {
           transition={{ ...SPRING_REVEAL, delay: 0.32 }}
           className="max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground mb-12 leading-relaxed"
         >
-          Full-Stack Developer, specializing in modern web and mobile
-          applications with a passion for clean,{" "}
+          Frontend Engineer focused on React, Next.js and React Native, building
+          modern web and mobile applications with clean,{" "}
           <span className="text-foreground font-medium">
             performance-driven code
           </span>
