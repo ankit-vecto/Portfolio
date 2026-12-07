@@ -12,7 +12,7 @@ import { ThemeProvider } from "next-themes";
 
 export default function App() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <div className="min-h-screen flex flex-col bg-background text-foreground">
         <LoadingScreen />
         <Navbar />
